@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{edit.book}">Edit book</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-5">
+
+
+    <h2 class="mb-4" th:text="#{editing.book}">Book editing</h2>
+
+    <!-- th:action="@{'/employees/book/edit/' + ${book.name}}" -->
+
+    <form th:action="@{${isEdit} ? '/employees/book/edit/' + ${book.name} : '/employees/book/add'}"
+          th:object="${book}"
+          method="post"
+          class="needs-validation">
+
+        <div class="mb-3">
+            <label for="name" class="form-label" th:text="#{book.title}">Tittle</label>
+            <!--                <input type="text" id="name" th:field="*{name}" class="form-control" />-->
+            <input type="text"
+                   id="name"
+                   th:field="*{name}"
+                   class="form-control"
+                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'">
+
+            <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="author" class="form-label" th:text="#{book.author}">Author</label>
+            <input type="text" id="author" th:field="*{author}" class="form-control"
+                   th:classappend="${#fields.hasErrors('author')} ? ' is-invalid'"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="genre" class="form-label" th:text="#{book.genre}">Genre</label>
+            <input type="text" id="genre" th:field="*{genre}" class="form-control"
+                   th:classappend="${#fields.hasErrors('genre')} ? ' is-invalid'"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="ageGroup" class="form-label" th:text="#{book.age.group}">Age group</label>
+            <select id="ageGroup" th:field="*{ageGroup}" class="form-select">
+                <option value="" th:text="#{book.choose.group}" disabled></option>
+                <option th:each="ag : ${T(com.epam.rd.autocode.spring.project.model.enums.AgeGroup).values()}"
+                        th:value="${ag}"
+                        th:text="${ag}">
+                </option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('ageGroup')}" th:errors="*{ageGroup}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="language" class="form-label" th:text="#{book.language}">Language</label>
+            <select id="language" th:field="*{language}" class="form-select">
+                <option value="" th:text="#{book.choose.language}" disabled></option>
+                <option th:each="lang : ${T(com.epam.rd.autocode.spring.project.model.enums.Language).values()}"
+                        th:value="${lang}"
+                        th:text="${lang}">
+                </option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('language')}" th:errors="*{language}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label" th:text="#{book.price}">Price</label>
+            <input type="number" id="price" step="0.01" min="0" th:field="*{price}" class="form-control"
+                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="publicationDate" class="form-label" th:text="#{book.publication.date}">Publication date</label>
+            <input type="date" id="publicationDate" th:field="*{publicationDate}" class="form-control"
+                   th:classappend="${#fields.hasErrors('publicationDate')} ? ' is-invalid'"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('publicationDate')}"
+                 th:errors="*{publicationDate}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="pages" class="form-label" th:text="#{book.pages}">Pages</label>
+            <input type="number" id="pages" min="1" th:field="*{pages}" class="form-control"
+                   th:classappend="${#fields.hasErrors('pages')} ? ' is-invalid'"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="characteristics" class="form-label" th:text="#{book.characteristics}">Characteristics</label>
+            <textarea id="characteristics"
+                      th:field="*{characteristics}"
+                      rows="3"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('characteristics')} ? ' is-invalid' : ''">
+            </textarea>
+
+            <div class="text-danger"
+                 th:if="${#fields.hasErrors('characteristics')}"
+                 th:errors="*{characteristics}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label" th:text="#{book.description}">Description</label>
+            <textarea id="description"
+                      th:field="*{description}"
+                      rows="5"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('description')} ? ' is-invalid' : ''">
+            </textarea>
+
+            <div class="text-danger"
+                 th:if="${#fields.hasErrors('description')}"
+                 th:errors="*{description}">
+            </div>
+        </div>
+
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success" th:text="#{save}">Save</button>
+            <a th:href="@{/employees}" class="btn btn-secondary" th:text="#{back}">Back</a>
+        </div>
+
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

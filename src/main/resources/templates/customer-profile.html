@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{profile}">Profile</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-3">
+    <div th:if="${success}" class="alert alert-success text-center" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+</div>
+<!-- Profile Container -->
+<!--<form th:action="@{/profile/edit}" th:object="${user}" method="post" class="needs-validation">-->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <h2 class="mb-4 text-center" th:text="#{profile}">Profile</h2>
+            <form th:action="@{/profile/edit/customer}" th:object="${user}" method="post" class="needs-validation">
+
+                <!-- Ім'Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label" th:text="#{fullName}">Name</label>
+                    <input type="text" id="name" th:field="*{name}" class="form-control"
+                           required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <!-- Email   -->
+                <div class="mb-3">
+                    <label for="email" class="form-label" th:text="#{email_username}">Email & Username</label>
+                    <input type="email" id="email" th:field="*{email}" class="form-control" readonly>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="password" class="form-label" th:text="#{password}">Password</label>
+                    <input type="password" id="password" th:field="*{password}" class="form-control"
+                           placeholder="XXXXXXXXXX">
+                    <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+
+                <!-- Balance -->
+                <div class="mb-3">
+                    <label for="balance" class="form-label" th:text="#{balance}">Balance</label>
+                    <input type="number" id="balance" step="0.01" min="0" th:field="*{balance}" class="form-control"
+                           readonly>
+                    <div class="text-danger" th:if="${#fields.hasErrors('balance')}" th:errors="*{balance}"></div>
+                </div>
+
+                <!-- ROle hiden -->
+                <div class="mb-3">
+                    <input type="hidden" id="role" th:field="*{role}" class="form-control" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-success" th:text="#{save}">Save</button>
+                    <a th:href="@{/books}" class="btn btn-secondary ms-2" th:text="#{back}">Back</a>
+                </div>
+
+            </form>
+
+            <div class="mt-4 text-center">
+                <a th:href="@{/profile/confirm-delete}" class="btn btn-danger mt-3" th:text="#{delete.account}">
+                    Delete Account
+                </a>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a th:href="@{/logout}" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right" th:text="#{logout}"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

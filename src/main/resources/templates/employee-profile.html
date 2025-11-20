@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{profile}">Profile</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-3">
+    <div th:if="${success}" class="alert alert-success text-center" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+</div>
+<!-- Profile Container -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <h2 class="mb-4 text-center" th:text="#{profile}">Profile</h2>
+
+            <!--            <form th:action="@{/profile/edit}" th:object="${user}" method="post" class="needs-validation">-->
+            <form th:action="@{/profile/edit/employee}" th:object="${user}" method="post" class="needs-validation">
+
+                <!-- Ім’я -->
+                <div class="mb-3">
+                    <label for="name" class="form-label" th:text="#{fullName}">Name</label>
+                    <input type="text" id="name" th:field="*{name}" class="form-control" placeholder="...." required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label" th:text="#{email_username}">Email & Username</label>
+                    <input type="email" id="email" th:field="*{email}" class="form-control"
+                           placeholder="example@gmail.com" readonly>
+                    <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+
+                <!-- Телефон -->
+                <div class="mb-3">
+                    <label for="phone" class="form-label" th:text="#{phone}">Phone</label>
+                    <input type="text" id="phone" th:field="*{phone}" class="form-control" placeholder="+XXXXXXXXXXXX"
+                           required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                </div>
+
+                <!-- Пароль -->
+                <div class="mb-3">
+                    <label for="password" class="form-label" th:text="#{password}">Password</label>
+                    <input type="password" id="password" th:field="*{password}" class="form-control"
+                           placeholder="XXXXXXXXXX" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+
+                <!-- Дата народження -->
+                <div class="mb-3">
+                    <label for="birthDate" class="form-label" th:text="#{birthdate}">Birthdate</label>
+                    <input type="date" id="birthDate" th:field="*{birthDate}" class="form-control" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
+                </div>
+
+                <!-- ROle hiden -->
+                <div class="mb-3">
+                    <input type="hidden" id="role" th:field="*{role}" class="form-control" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-success" th:text="#{save}">Save</button>
+                    <a th:href="@{/books}" class="btn btn-secondary ms-2" th:text="#{back}">Back</a>
+                </div>
+
+            </form>
+
+            <!-- Logout -->
+            <div class="text-center mt-4">
+                <a th:href="@{/logout}" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right" th:text="#{logout}"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

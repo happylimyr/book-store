@@ -1,0 +1,119 @@
+
+</body>
+</html>
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <title>Paginated and Sorted orders</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        h2 {
+            color: #4CAF50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        a.sort-link {
+            text-decoration: none;
+            color: #4CAF50;
+        }
+
+        a.sort-link:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            display: inline;
+            margin-right: 10px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: #4CAF50;
+        }
+
+        ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .pagination {
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<h2>orders</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>
+            <!-- Toggle sorting for book Name -->
+            <a th:href="@{/orders(pageNo=${currentPage}, sortField='name', sortDir=${reverseSortDir})}"
+               class="sort-link">
+                book Name
+                <!-- Display ▲ if ascending, ▼ if descending -->
+                <span th:text="${sortField == 'name' ? (sortDir == 'asc' ? '▲' : '▼') : ''}"></span>
+            </a>
+        </th>
+        <th>
+            <!-- Toggle sorting for Price -->
+            <a th:href="@{/orders(pageNo=${currentPage}, sortField='price', sortDir=${reverseSortDir})}"
+               class="sort-link">
+                Price
+                <!-- Display ▲ if ascending, ▼ if descending -->
+                <span th:text="${sortField == 'price' ? (sortDir == 'asc' ? '▲' : '▼') : ''}"></span>
+            </a>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${orders}">
+        <td th:text="${book.name}">book Name</td>
+        <td th:text="${book.price}">Price</td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Pagination -->
+<div class="pagination">
+    <ul>
+        <li th:if="${currentPage > 1}">
+            <a th:href="@{/orders(pageNo=${currentPage - 1}, sortField=${sortField}, sortDir=${sortDir})}">Previous</a>
+        </li>
+        <li th:if="${currentPage < totalPages}">
+            <a th:href="@{/orders(pageNo=${currentPage + 1}, sortField=${sortField}, sortDir=${sortDir})}">Next</a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>

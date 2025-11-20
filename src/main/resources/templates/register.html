@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{register.mainTitle}">Registration</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-10 col-xl-9 mx-auto">
+            <div class="card flex-row my-5 border-0 shadow rounded-3 overflow-hidden">
+
+                <div class="card-img-left d-none d-md-flex">
+                    <img th:src="@{/image/home-image.jpg}" alt="Home Image" class="img-fluid"/>
+                </div>
+
+                <div class="card-body p-4 p-sm-5">
+
+                    <h5 class="card-title text-center mb-5 fw-light fs-5" th:text="#{register.title}">Register</h5>
+
+                    <form th:action="@{/register}" th:object="${client}" method="post">
+
+                        <div class="form-floating mb-3">
+                            <label for="name" th:text="#{register.name}">Name</label>
+                            <input type="text"
+                                   id="name"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${#fields.hasErrors('name')}"
+                                 th:errors="*{name}">
+                            </div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <label for="email" th:text="#{register.email}">Email</label>
+                            <input type="email"
+                                   th:field="*{email}"
+                                   class="form-control"
+                                   id="email"
+                                   th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}">
+                            </div>
+                        </div>
+
+
+                        <div class="form-floating mb-3">
+                            <label for="password" th:text="#{register.password}">Password</label>
+                            <input type="password"
+                                   th:field="*{password}"
+                                   class="form-control"
+                                   id="password"
+                                   th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'">
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${#fields.hasErrors('password')}"
+                                 th:errors="*{password}">
+                            </div>
+                        </div>
+
+                        <!--                        <div class="form-floating mb-3">-->
+                        <!--                            <label for="confirmPassword" th:text="#{register.confirm_password}">Confirm Password</label>-->
+                        <!--                            <input type="password" class="form-control" id="confirmPassword">-->
+                        <!--                        </div>-->
+
+                        <div class="d-grid mb-2 text-center">
+                            <button class="btn btn-lg btn-primary btn-login fw-bold text-uppercase" type="submit"
+                                    th:text="#{register.register}">
+                                Register
+                            </button>
+                        </div>
+
+                        <a class="d-block text-center mt-2 small" th:href="@{/login}"
+                           th:text="#{register.already_registered}">Have an account? Sign In</a>
+
+                        <hr class="my-4">
+
+                        <div class="d-grid mb-2 text-center">
+                            <a th:href="@{/oauth2/authorization/google}"
+                               class="btn btn-lg btn-google btn-login fw-bold text-uppercase">
+                                <i class="fab fa-google me-2"></i>
+                                <span th:text="#{register.google}"></span>
+                            </a>
+                        </div>
+                        <!--                        <div class="d-grid">-->
+                        <!--                            <button class="btn btn-lg btn-facebook btn-login fw-bold text-uppercase" type="submit">-->
+                        <!--                                <i class="fab fa-facebook-f me-2" th:text="#{register.facebook}"></i>-->
+                        <!--                            </button>-->
+                        <!--                        </div>-->
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

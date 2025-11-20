@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{employee.dashboard}">Title</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/employee.css}">
+
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="two-columns">
+    <div class="container">
+        <div class="books">
+            <h2 th:text="#{manage.books}">Manage Books</h2>
+            <h3 th:text="#{books.list}">Books List</h3>
+
+            <form th:action="@{'/employees/book/add'}" method="get" style="display:inline;">
+                <button type="submit" class="btn btn-primary" th:text="#{employee.add.book}">Add book</button>
+            </form>
+
+
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+            <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th th:text="#{name}">Name</th>
+                    <th th:text="#{genre}">Genre</th>
+                    <th th:text="#{price}">Price</th>
+                    <th th:text="#{action}">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${bookPage.content}">
+                    <td th:text="${book.name}"></td>
+                    <td th:text="${book.genre}"></td>
+                    <td th:text="${'$' + #numbers.formatDecimal(book.price, 1, 2)}"></td>
+                    <td>
+                        <!-- th:data-id="${book.id}"-->
+                        <form th:action="@{'/employees/book/edit/' + ${book.name}}" method="get"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-warning" th:text="#{edit}">Edit</button>
+                        </form>
+                        <form th:action="@{'/employees/book/delete/' + ${book.name}}" method="post"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-danger" th:text="#{delete}">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav th:if="${bookPage.totalPages > 1}" aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item" th:classappend="${!bookPage.hasPrevious()} ? ' disabled'">
+                    <a class="page-link"
+                       th:href="@{/employees(page=${bookPage.number - 1}, size=${bookPage.size})}"
+                       aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(0, bookPage.totalPages - 1)}"
+                    th:classappend="${i == bookPage.number} ? ' active'">
+                    <a class="page-link"
+                       th:if="${i != bookPage.number}"
+                       th:text="${i + 1}"
+                       th:href="@{/employees(page=${i}, size=${bookPage.size})}"></a>
+
+                    <span class="page-link"
+                          th:if="${i == bookPage.number}"
+                          th:text="${i + 1}"></span>
+                </li>
+
+                <li class="page-item" th:classappend="${!bookPage.hasNext()} ? ' disabled'">
+                    <a class="page-link"
+                       th:href="@{/employees(page=${bookPage.number + 1}, size=${bookPage.size})}"
+                       aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+
+    <div class="container">
+        <div class="clients">
+            <h2 th:text="#{manage.clients}">Manage Clients</h2>
+
+            <h3 th:text="#{clients.list}">Clients List</h3>
+
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th th:text="#{client.name}">Name</th>
+                    <th th:text="#{email}">Email</th>
+                    <th th:text="#{balance}">Balance</th>
+                    <th th:text="#{account.locked}">Unlocked</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="client : ${clients}">
+                    <td th:text="${client.name}"></td>
+                    <td th:text="${client.email}"></td>
+                    <td th:text="${client.balance}"></td>
+                    <td th:text="${client.accountLocked}"></td>
+                    <td>
+                        <!-- th:data-id="${book.id}"-->
+                        <form th:action="@{'/employees/client/lock/' + ${client.email}}" method="get"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-danger" th:text="#{lock}">Lock</button>
+                        </form>
+                        <form th:action="@{'/employees/client/unlock/' + ${client.email}}" method="get"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-success" th:text="#{unlock}">Unlock</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous">
+
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Books</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/book.css}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="book-container">
+    <h1 th:text="#{available.books}">Available Books</h1>
+
+
+    <form th:action="@{/books}" method="get">
+        <label for="searchTerm" th:text="#{book.search}">Search:</label>
+        <input type="text" id="searchTerm" name="searchTerm" th:value="${searchTerm}">
+
+        <button type="submit">
+            <img th:src="@{/image/icons8-search-24.png}" alt="Search Icon" style="width:24px; height:24px;">
+        </button>
+
+
+        <button type="button" class="btn btn-secondary"
+                onclick="document.getElementById('searchTerm').value=''; this.form.submit();">
+            X
+        </button>
+    </form>
+
+    <div class="books-grid" th:if="${isSearching}">
+        <span th:if="${#lists.isEmpty(results.content)}" th:text="#{book.nothing.is.found}">Nothing is found</span>
+
+        <div class="book-card"
+             th:each="book : ${results.content}"
+             th:attr="data-name=${book.name}"
+             onclick="openBookModal(this.getAttribute('data-name'))">
+
+            <h3 th:text="${book.name}">Book Title</h3>
+            <p><strong th:text="#{book.author}">Author:</strong> <span th:text="${book.author}"></span></p>
+            <p><strong th:text="#{book.genre}">Genre:</strong> <span th:text="${book.genre}"></span></p>
+            <p><strong th:text="#{book.price}">Price:</strong> <span th:text="#{currencySymbol} + ${book.price}"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="books-grid" th:if="${!isSearching}">
+        <div class="book-card"
+             th:each="book : ${bookPage.content}"
+             th:attr="data-name=${book.name}"
+             onclick="openBookModal(this.getAttribute('data-name'))">
+
+            <h3 th:text="${book.name}">Book Title</h3>
+            <p><strong th:text="#{book.author}">Author:</strong> <span th:text="${book.author}"></span></p>
+            <p><strong th:text="#{book.genre}">Genre:</strong> <span th:text="${book.genre}"></span></p>
+            <p><strong th:text="#{book.price}">Price:</strong> <span th:text="#{currencySymbol} + ${book.price}"></span>
+            </p>
+        </div>
+    </div>
+
+    <div th:if="${!isSearching and bookPage.totalPages > 0}"
+         class="d-flex justify-content-center mt-3 pagination">
+
+        <a th:if="${bookPage.hasPrevious()}"
+           th:href="@{/books(page=${bookPage.number - 1}, size=${bookPage.size})}"
+           th:text="#{pagination.prev}">Preview</a>
+        <span th:unless="${bookPage.hasPrevious()}" th:text="#{pagination.prev}"></span>
+
+        <span th:each="i : ${#numbers.sequence(0, bookPage.totalPages - 1)}">
+        <a th:if="${i != bookPage.number}"
+           th:href="@{/books(page=${i}, size=${bookPage.size})}"
+           th:text="${i + 1}">1</a>
+        <span th:if="${i == bookPage.number}" th:text="${i + 1}" class="active">1</span>
+    </span>
+
+        <a th:if="${bookPage.hasNext()}"
+           th:href="@{/books(page=${bookPage.number + 1}, size=${bookPage.size})}"
+           th:text="#{pagination.next}">Next</a>
+        <span th:unless="${bookPage.hasNext()}" th:text="#{pagination.next}"></span>
+    </div>
+
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">x</button>
+                </div>
+
+                <div class="modal-body">
+                    <p><strong th:text="#{book.author}">Author:</strong> <span id="bookAuthor"></span></p>
+                    <p><strong th:text="#{book.genre}">Genre:</strong> <span id="bookGenre"></span></p>
+                    <p><strong th:text="#{book.age.group}">Age Group:</strong> <span id="bookAge"></span></p>
+                    <p><strong th:text="#{book.price}">Price:</strong> <span id="bookPrice"></span></p>
+                    <p><strong th:text="#{book.pages}">Pages:</strong> <span id="bookPages"></span></p>
+                    <p><strong th:text="#{book.publication.date}">PublicationDate:</strong> <span
+                            id="bookPublicationDate"></span></p>
+                    <p><strong th:text="#{book.description}">Description:</strong> <span id="bookDescription"></span>
+                    </p>
+                    <p><strong th:text="#{book.characteristics}">Characteristics:</strong> <span
+                            id="bookCharacteristics"></span></p>
+                    <p><strong th:text="#{book.language}">Language:</strong> <span id="bookLanguage"></span></p>
+
+                    <button class="add-btn"
+                            th:classappend="${#authorization.expression('hasRole(''CUSTOMER'')') ? '' : 'd-none'}"
+                            id="modalAddButton"
+                            onclick="addToBasket(this.getAttribute('data-name'))"
+                            th:text="#{clients.add_to_basket}">
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    async function openBookModal(name) {
+        const response = await fetch(`/books/api/${encodeURIComponent(name)}`);
+        const book = await response.json();
+
+        document.getElementById('bookTitle').textContent = book.name;
+        document.getElementById('bookAuthor').textContent = book.author;
+        document.getElementById('bookGenre').textContent = book.genre;
+        document.getElementById('bookAge').textContent = book.ageGroup;
+        document.getElementById('bookPrice').textContent = book.price;
+        document.getElementById('bookDescription').textContent = book.description;
+        document.getElementById('bookPages').textContent = book.pages;
+        document.getElementById('bookPublicationDate').textContent = book.publicationDate;
+        document.getElementById('bookCharacteristics').textContent = book.characteristics;
+        document.getElementById('bookLanguage').textContent = book.language;
+
+        document.getElementById('modalAddButton')
+                .setAttribute('data-name', book.name);
+
+
+        new bootstrap.Modal(document.getElementById('bookModal')).show();
+
+    }
+</script>
+<script th:src="@{/js/add-to-basket.js}"></script>
+
+</body>
+</html>
